@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Kajala — Warm Editorial Demo (Option 2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FAECD1;
+      --bg-sand: #F3EAE0;
+      --bg-white: #FFFFFF;
+      --ink: #111111;
+      --ink-taupe: #A89F96;
+      --ink-body: #5C554E;
+      --amber: #F59E0B;
+      --orange: #EA580C;
+      --orange-deep: #C2410C;
+      --cta-orange: #E86A17;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Demo Switcher Pill */
+    .demo-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: rgba(17, 17, 17, 0.9);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .demo-banner a {
+      color: #FBBF24;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.14);
+      transition: background 0.2s;
+    }
+    .demo-banner a:hover {
+      background: rgba(251, 191, 36, 0.26);
+    }
+
+    /* Adaptive Sticky Navbar (Transparent in Hero -> Frosted Pill on Scroll) */
+    .navbar-wrap {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1180px;
+      z-index: 1000;
+      padding: 12px 24px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .navbar-wrap.scrolled {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--ink);
+      box-shadow: 0 12px 32px rgba(17, 17, 17, 0.08);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+    }
+    .nav-link:hover {
+      opacity: 1;
+    }
+    .nav-emblem {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-cta {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      transition: all 0.25s ease;
+    }
+    .navbar-wrap.scrolled .nav-cta {
+      background: var(--cta-orange);
+      color: #fff;
+      border-color: var(--cta-orange);
+    }
+
+    /* Hero Framed Orange-Amber Card */
+    .hero-frame {
+      padding: 16px;
+    }
+    .hero-card {
+      position: relative;
+      min-height: 86vh;
+      border-radius: 32px;
+      background: radial-gradient(circle at 50% 38%, #FBBF24 0%, #F59E0B 32%, #EA580C 72%, #B45309 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 110px 24px 72px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(194, 65, 12, 0.22);
+    }
+    /* Delicate Geometric Petal / Orbital Line Art */
+    .lotus-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .hero-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-display {
+      font-size: clamp(2.6rem, 6.5vw, 4.8rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      max-width: 780px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-sub {
+      max-width: 560px;
+      font-size: 1.08rem;
+      opacity: 0.92;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-pills {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .glass-pill {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(12px);
+      padding: 12px 24px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+    .glass-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Manifesto Split Band (#F3EAE0) */
+    .band-sand {
+      background: var(--bg-sand);
+      padding: 88px 0;
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .editorial-h2 {
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .two-tone-muted {
+      color: var(--ink-taupe);
+    }
+    .editorial-p {
+      color: var(--ink-body);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    /* White 3-Column Feature Showcase */
+    .band-white {
+      background: var(--bg-white);
+      padding: 96px 0;
+    }
+    .center-question {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 72px;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .showcase-3col {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .halo-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 0;
+    }
+    .orange-halo {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, rgba(234, 88, 12, 0.05) 70%, transparent 100%);
+      pointer-events: none;
+    }
+    .app-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 320px;
+      background: #141418;
+      color: #fff;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(17, 17, 17, 0.16);
+    }
+    .curriculum-item {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .curriculum-item:hover, .curriculum-item.active {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+    }
+
+    /* Fanned / Tilted Gradient Cards */
+    .fanned-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tilted-card {
+      border-radius: 20px;
+      padding: 20px 22px;
+      color: #fff;
+      box-shadow: 0 14px 32px rgba(17, 17, 17, 0.1);
+      transition: transform 0.3s ease;
+    }
+    .tilted-card:nth-child(1) {
+      background: linear-gradient(135deg, #F28522 0%, #EA580C 100%);
+      transform: rotate(-1.5deg);
+    }
+    .tilted-card:nth-child(2) {
+      background: linear-gradient(135deg, #A87CA0 0%, #E09168 100%);
+      transform: rotate(1.2deg);
+    }
+    .tilted-card:nth-child(3) {
+      background: linear-gradient(135deg, #D97706 0%, #B85E1A 100%);
+      transform: rotate(-1deg);
+    }
+    .tilted-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+
+    /* Projects Grid on Sand */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .proj-card {
+      background: var(--bg-white);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
+      transition: transform 0.25s ease;
+    }
+    .proj-card:hover {
+      transform: translateY(-4px);
+    }
+    .proj-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--orange-deep);
+      background: rgba(234, 88, 12, 0.1);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 14px;
+    }
+    .proj-link {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.86rem;
+      text-decoration: none;
+      margin-right: 14px;
+    }
+    .proj-link:hover {
+      color: var(--orange);
+    }
+
+    /* Closing CTA Gradient Card */
+    .closing-wrap {
+      padding: 24px 16px 32px;
+      background: var(--bg-cream);
+    }
+    .closing-card {
+      border-radius: 32px;
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 55%, #9D7B87 100%);
+      color: #fff;
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 960px) {
+      .split-grid, .showcase-3col, .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      .tilted-card:nth-child(n) {
+        transform: none;
+      }
+    }
+    @media (max-width: 700px) {
+      .nav-group.links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Demo Switcher -->
+  <div class="demo-banner">
+    <span>Option 2: Warm Editorial</span>
+    <a href="./demo-ai-tech.html">&larr; Switch to Option 1</a>
+  </div>
+
+  <!-- Adaptive Sticky Navbar -->
+  <header id="navbar" class="navbar-wrap">
+    <div class="nav-group links">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#craft" class="nav-link">Craft</a>
+    </div>
+
+    <a href="#top" class="nav-emblem">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3c2.5 3.5 2.5 14.5 0 18M12 3c-2.5 3.5-2.5 14.5 0 18"/></svg>
+      <span>Aditya Kajala</span>
+    </a>
+
+    <div class="nav-group">
+      <a href="#projects" class="nav-link links">Projects</a>
+      <a href="#contact" class="nav-cta">Get In Touch</a>
+    </div>
+  </header>
+
+  <!-- Hero Framed Card -->
+  <section id="top" class="hero-frame">
+    <div class="hero-card">
+      <svg class="lotus-svg" viewBox="0 0 800 500" fill="none" stroke="#fff" stroke-width="1">
+        <circle cx="400" cy="250" r="140" />
+        <circle cx="400" cy="250" r="220" />
+        <circle cx="400" cy="250" r="300" />
+        <ellipse cx="400" cy="250" rx="80" ry="220" />
+        <ellipse cx="400" cy="250" rx="220" ry="80" />
+      </svg>
+
+      <div class="hero-kicker">Aditya Kajala &middot; Founder of MarkMint</div>
+      <h1 class="hero-display">Engineering intelligence with clarity and purpose.</h1>
+      <p class="hero-sub">
+        Second-year B.Tech CSE (AI &amp; ML) student at SRMIST, India. Available for AI/ML internships &amp; product collaborations.
+      </p>
+      <div class="hero-pills">
+        <a href="#projects" class="glass-pill">Explore Projects</a>
+        <a href="https://markmint.vercel.app" target="_blank" rel="noopener noreferrer" class="glass-pill">Visit MarkMint</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Manifesto Split -->
+  <section id="about" class="band-sand">
+    <div class="container split-grid">
+      <h2 class="editorial-h2">
+        Software purpose-built, <span class="two-tone-muted">to solve real student problems.</span>
+      </h2>
+      <div>
+        <p class="editorial-p">
+          What started as curiosity about how intelligent systems work has grown into shipping full-scale products—from <strong>MarkMint</strong>, a deterministic exam-intelligence platform, to <strong>SLATE</strong>, a 100% offline Android document workspace.
+        </p>
+        <p class="editorial-p">
+          I learn by building: combining Python, FastAPI, Kotlin, and TypeScript across <strong>193,267+ lines of code</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Column Feature Showcase -->
+  <section id="craft" class="band-white">
+    <div class="container">
+      <h2 class="center-question">
+        How do AI pipelines, native mobile, and web systems come together?
+      </h2>
+
+      <div class="showcase-3col">
+        <div>
+          <div style="width: 44px; height: 44px; border-radius: 50%; background: rgba(245, 158, 11, 0.14); display: flex; align-items: center; justify-content: center; color: var(--orange); margin-bottom: 16px;">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h3 style="font-size: 1.45rem; font-weight: 500; margin-bottom: 10px;">Craft &amp; Stack</h3>
+          <p class="editorial-p" style="font-size: 0.94rem;">
+            Every project pairs clean architecture with practical utility—whether parsing syllabi via PyMuPDF or rendering documents offline in Jetpack Compose.
+          </p>
+        </div>
+
+        <div class="halo-wrap">
+          <div class="orange-halo"></div>
+          <div class="app-frame">
+            <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.65; margin-bottom: 6px;">Active Repositories</div>
+            <div style="font-size: 1.15rem; font-weight: 500; margin-bottom: 14px;" id="preview-title">MarkMint</div>
+            <div style="font-size: 0.82rem; opacity: 0.8; min-height: 44px;" id="preview-desc">
+              Deterministic exam forecast engine built with Next.js 16, FastAPI, and PostgreSQL.
+            </div>
+            <div class="curriculum-item active" onclick="selectPreview('MarkMint', 'Deterministic exam forecast engine built with Next.js 16, FastAPI, and PostgreSQL.', this)">
+              <span>01 &middot; MarkMint</span><span>Web / AI</span>
+            </div>
+            <div class="curriculum-item" onclick="selectPreview('SLATE', 'Zero-internet Android document workspace built with Kotlin, Compose &amp; Room DB.', this)">
+              <span>02 &middot; SLATE</span><span>Android</span>
+            </div>
+            <div class="curriculum-item" onclick="selectPreview('Hostel Wallet', 'Student expense tracker with 8 categories, Chart.js analytics &amp; LocalStorage.', this)">
+              <span>03 &middot; Hostel Wallet</span><span>FinTech</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fanned-stack">
+          <div class="tilted-card">
+            <div style="font-weight: 600; font-size: 1rem; margin-bottom: 4px;">AI &amp; NLP</div>
+            <div style="font-size: 0.82rem; opacity: 0.9;">Python, FastAPI, Sentence-Transformers, PyMuPDF, scikit-learn</div>
+          </div>
+          <div class="tilted-card">
+            <div style="font-weight: 600; font-size: 1rem; margin-bottom: 4px;">Full-Stack Web</div>
+            <div style="font-size: 0.82rem; opacity: 0.9;">Next.js 16, React 19, TypeScript, Tailwind CSS, PostgreSQL</div>
+          </div>
+          <div class="tilted-card">
+            <div style="font-weight: 600; font-size: 1rem; margin-bottom: 4px;">Android Native</div>
+            <div style="font-size: 0.82rem; opacity: 0.9;">Kotlin, Jetpack Compose, Material 3, Room DB, ML Kit</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Grid (#F3EAE0) -->
+  <section id="projects" class="band-sand">
+    <div class="container">
+      <h2 class="editorial-h2" style="max-width: 780px;">
+        Driven by curiosity, <span class="two-tone-muted">backed by 193,267+ lines of shipped code.</span>
+      </h2>
+
+      <div class="projects-grid">
+        <div class="proj-card">
+          <div>
+            <span class="proj-badge">Founder Project</span>
+            <h3 style="font-size: 1.35rem; font-weight: 500; margin-bottom: 10px;">MarkMint</h3>
+            <p class="editorial-p" style="font-size: 0.9rem;">
+              Automated syllabus extraction, ExamDNA predictive analytics, and interactive semester dashboards for university students.
+            </p>
+          </div>
+          <div style="margin-top: 12px;">
+            <a href="https://markmint.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link">Live Demo &rarr;</a>
+            <a href="https://github.com/adityakajala1/markmint" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div>
+            <span class="proj-badge">Android App &middot; v1.1.2</span>
+            <h3 style="font-size: 1.35rem; font-weight: 500; margin-bottom: 10px;">SLATE</h3>
+            <p class="editorial-p" style="font-size: 0.9rem;">
+              Fast, ad-free, offline-first Android document workspace with viewer, editor, scanner, and converter built in Kotlin.
+            </p>
+          </div>
+          <div style="margin-top: 12px;">
+            <a href="https://github.com/adityakajala1/SLATE" target="_blank" rel="noopener noreferrer" class="proj-link">View on GitHub &rarr;</a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div>
+            <span class="proj-badge">Web App &middot; Shipped</span>
+            <h3 style="font-size: 1.35rem; font-weight: 500; margin-bottom: 10px;">Hostel Wallet</h3>
+            <p class="editorial-p" style="font-size: 0.9rem;">
+              Student expense tracker featuring 8 spending categories, Chart.js insights, and instant LocalStorage persistence.
+            </p>
+          </div>
+          <div style="margin-top: 12px;">
+            <a href="https://adityakajala1.github.io/hostel-wallet/" target="_blank" rel="noopener noreferrer" class="proj-link">Live Demo &rarr;</a>
+            <a href="https://github.com/adityakajala1/hostel-wallet" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Banner -->
+  <section id="contact" class="closing-wrap">
+    <div class="closing-card">
+      <div class="hero-kicker">Open for AI/ML Internships &amp; Collaborations</div>
+      <h2 class="hero-display" style="margin: 0 auto 18px;">Ready to build together?</h2>
+      <p class="hero-sub" style="margin: 0 auto 28px;">
+        Connect with me via email, GitHub, or LinkedIn.
+      </p>
+      <div class="hero-pills">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adityakajala06@gmail.com" target="_blank" rel="noopener noreferrer" class="glass-pill">Email Aditya</a>
+        <a href="https://github.com/adityakajala1" target="_blank" rel="noopener noreferrer" class="glass-pill">GitHub</a>
+        <a href="https://www.linkedin.com/in/adityakajala" target="_blank" rel="noopener noreferrer" class="glass-pill">LinkedIn</a>
+      </div>
+      <div style="margin-top: 48px; font-size: 0.78rem; opacity: 0.75;">
+        &copy; 2026 Aditya Kajala. Option 2 Demo (Warm Editorial).
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    function selectPreview(title, desc, el) {
+      document.getElementById('preview-title').textContent = title;
+      document.getElementById('preview-desc').textContent = desc;
+      document.querySelectorAll('.curriculum-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>

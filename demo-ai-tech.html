@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Kajala — AI &amp; Tech Minimalist Demo (Option 1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-light: #EAEAEF;
+      --bg-surface: #F7F7F9;
+      --bg-white: #FFFFFF;
+      --bg-dark: #111111;
+      --bg-dark-card: #1C1C1E;
+      --navy: #1D234A;
+      --navy-deep: #202752;
+      --muted: #6C727F;
+      --muted-light: #8A8F99;
+      --watermark: #D5D6DF;
+      --emerald: #38B249;
+      --emerald-glow: rgba(56, 178, 73, 0.35);
+      --border-light: rgba(29, 35, 74, 0.1);
+      --border-dark: #2A2A2D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-light);
+      color: var(--navy);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Demo Switcher Banner */
+    .demo-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: rgba(17, 17, 17, 0.9);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    .demo-banner a {
+      color: #4ADE80;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(74, 222, 128, 0.12);
+      transition: background 0.2s;
+    }
+    .demo-banner a:hover {
+      background: rgba(74, 222, 128, 0.24);
+    }
+
+    /* 3-Part Segmented Floating Pill Navbar */
+    .nav-shell {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 1240px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .nav-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(29, 35, 74, 0.08);
+      border-radius: 9999px;
+      padding: 6px;
+      box-shadow: 0 8px 24px rgba(29, 35, 74, 0.06);
+      transition: all 0.25s ease;
+    }
+    .nav-pill.brand {
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--navy);
+      text-decoration: none;
+      gap: 8px;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald-glow);
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+    .nav-link:hover {
+      color: var(--navy);
+      background: rgba(29, 35, 74, 0.05);
+    }
+    .nav-link.featured {
+      background: var(--navy);
+      color: #fff;
+    }
+    .nav-link.featured:hover {
+      background: #2b346b;
+      color: #fff;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 130px 0 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-top {
+      text-align: center;
+      position: relative;
+      padding-bottom: 56px;
+    }
+    .hero-watermark {
+      font-size: clamp(3.5rem, 11vw, 9.5rem);
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      color: var(--watermark);
+      line-height: 0.95;
+      user-select: none;
+      margin-bottom: -0.25em;
+    }
+    .hero-main {
+      position: relative;
+      z-index: 2;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .hero-sub {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 400;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-dark {
+      background: var(--navy);
+      color: #fff;
+    }
+    .btn-dark:hover {
+      background: #2b346b;
+      transform: translateY(-1px);
+    }
+    .btn-frost {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--navy);
+      border: 1px solid var(--border-light);
+    }
+    .btn-frost:hover {
+      background: #fff;
+    }
+
+    /* 3 Tall Rounded-Top Domain Cards */
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .domain-card {
+      border-radius: 22px;
+      padding: 28px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+    .domain-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(17, 17, 17, 0.16);
+    }
+    .domain-card.card-blue {
+      background: linear-gradient(165deg, #567B9C 0%, #2C435B 100%);
+    }
+    .domain-card.card-slate {
+      background: linear-gradient(165deg, #8E9094 0%, #43464D 100%);
+    }
+    .domain-card.card-obsidian {
+      background: linear-gradient(165deg, #222631 0%, #111318 100%);
+    }
+    .domain-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.78;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .domain-title {
+      font-size: 1.75rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .domain-desc {
+      font-size: 0.88rem;
+      opacity: 0.85;
+      max-width: 260px;
+    }
+    .domain-visual {
+      margin-top: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mini-row {
+      display: flex;
+      justify-content: space-between;
+      opacity: 0.9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Pipeline Section (01-05) */
+    .section-light {
+      padding: 96px 0;
+    }
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .section-heading {
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      max-width: 680px;
+      line-height: 1.15;
+    }
+    .metric-callout {
+      text-align: right;
+    }
+    .metric-big {
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* 6-step Horizontal Timeline */
+    .timeline-bar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      padding: 20px 0 36px;
+      position: relative;
+      border-top: 1px solid var(--border-light);
+    }
+    .timeline-node {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .diamond {
+      width: 10px;
+      height: 10px;
+      background: var(--navy);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* 5 Vertical Numbered Cards */
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .pipe-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 290px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .pipe-card:hover {
+      border-color: rgba(29, 35, 74, 0.3);
+      transform: translateY(-3px);
+    }
+    .pipe-icon-box {
+      height: 86px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #E2E3EC 0%, #EFEFF5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      color: var(--navy);
+    }
+    .pipe-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .pipe-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .pipe-num {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 3-Column Spec Cards */
+    .spec-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .spec-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1.2fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .spec-name {
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .spec-summary {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .spec-wireframe {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(29, 35, 74, 0.04);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .spec-table tr {
+      border-bottom: 1px solid var(--border-light);
+    }
+    .spec-table tr:last-child {
+      border-bottom: none;
+    }
+    .spec-table td {
+      padding: 9px 0;
+    }
+    .spec-table td:first-child {
+      color: var(--muted);
+    }
+    .spec-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dark Obsidian Matrix Section (#111111) */
+    .section-dark {
+      background: var(--bg-dark);
+      color: #fff;
+      padding: 96px 0;
+    }
+    .dark-heading {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin-bottom: 48px;
+      line-height: 1.15;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .matrix-col {
+      padding: 36px 28px;
+    }
+    .matrix-col:first-child {
+      border-right: 1px solid var(--border-dark);
+    }
+    .matrix-label {
+      font-size: 0.78rem;
+      color: var(--muted-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+    .flow-block {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .green-connector {
+      width: 2px;
+      height: 36px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, var(--emerald) 0%, rgba(56, 178, 73, 0.2) 100%);
+      box-shadow: 0 0 12px var(--emerald-glow);
+    }
+    .options-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Closing Banner */
+    .closing-banner {
+      background: linear-gradient(135deg, #171D2E 0%, #0D1017 100%);
+      color: #fff;
+      padding: 96px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border-dark);
+    }
+    .closing-title {
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      max-width: 680px;
+      margin: 0 auto 16px;
+    }
+    .closing-sub {
+      color: var(--muted-light);
+      max-width: 520px;
+      margin: 0 auto 28px;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 1024px) {
+      .domain-grid, .pipeline-grid, .spec-card, .matrix-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .matrix-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--border-dark);
+      }
+    }
+    @media (max-width: 720px) {
+      .nav-pill.center { display: none; }
+      .timeline-bar { grid-template-columns: repeat(2, 1fr); }
+      .options-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Demo Switcher -->
+  <div class="demo-banner">
+    <span>Option 1: AI-Tech Minimalist</span>
+    <a href="./demo-warm-editorial.html">Switch to Option 2 &rarr;</a>
+  </div>
+
+  <!-- 3-Part Segmented Floating Navbar -->
+  <nav class="nav-shell" aria-label="Primary Navigation">
+    <a href="#top" class="nav-pill brand">
+      <span class="nav-dot"></span>
+      <span>AK</span>
+    </a>
+
+    <div class="nav-pill center">
+      <a href="#projects" class="nav-link featured">MarkMint</a>
+      <a href="#projects" class="nav-link">SLATE</a>
+      <a href="#projects" class="nav-link">Hostel Wallet</a>
+      <a href="#pipeline" class="nav-link">Pipeline</a>
+    </div>
+
+    <div class="nav-pill">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="hero-watermark">AI &amp; ML Systems</div>
+        <div class="hero-main">
+          <div class="status-chip">
+            <span class="nav-dot"></span>
+            <span>Available for AI/ML Internships &amp; Collaborations • SRMIST, India</span>
+          </div>
+          <h1 class="hero-title">Aditya Kajala</h1>
+          <p class="hero-sub">
+            Founder of <strong>MarkMint</strong> &amp; B.Tech CSE (AI &amp; ML) engineer building deterministic exam intelligence, offline-first mobile workspaces, and clean software systems.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-pill btn-dark">Explore Shipped Work</a>
+            <a href="#contact" class="btn-pill btn-frost">Get In Touch</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Tall Rounded-Top Domain Cards -->
+      <div class="domain-grid">
+        <a href="#spec-markmint" class="domain-card card-blue">
+          <div>
+            <span class="domain-tag">Founder Platform • AI / Web</span>
+            <h2 class="domain-title">MarkMint</h2>
+            <p class="domain-desc">Deterministic exam intelligence, syllabus extraction, and ExamDNA forecast models.</p>
+          </div>
+          <div class="domain-visual">
+            <div class="mini-row"><span>Engine</span><span>FastAPI + PyMuPDF</span></div>
+            <div class="mini-row"><span>Frontend</span><span>Next.js 16 + Tailwind</span></div>
+            <div class="mini-row"><span>Status</span><span>Live on Vercel</span></div>
+          </div>
+        </a>
+
+        <a href="#spec-slate" class="domain-card card-slate">
+          <div>
+            <span class="domain-tag">Android • Offline-First</span>
+            <h2 class="domain-title">SLATE</h2>
+            <p class="domain-desc">100% ad-free, zero-internet Kotlin &amp; Jetpack Compose document workspace.</p>
+          </div>
+          <div class="domain-visual">
+            <div class="mini-row"><span>Release</span><span>v1.1.2</span></div>
+            <div class="mini-row"><span>UI Stack</span><span>Compose + Material 3</span></div>
+            <div class="mini-row"><span>Storage</span><span>Room DB + PDFBox</span></div>
+          </div>
+        </a>
+
+        <a href="#projects" class="domain-card card-obsidian">
+          <div>
+            <span class="domain-tag">Web Utility • FinTech</span>
+            <h2 class="domain-title">Hostel Wallet</h2>
+            <p class="domain-desc">Zero-latency student expense ledger with 8-category analytics and Chart.js insights.</p>
+          </div>
+          <div class="domain-visual">
+            <div class="mini-row"><span>Runtime</span><span>Vanilla JS + Canvas</span></div>
+            <div class="mini-row"><span>Charts</span><span>Chart.js</span></div>
+            <div class="mini-row"><span>Persistence</span><span>LocalStorage</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Step Pipeline Section -->
+  <section id="pipeline" class="section-light">
+    <div class="container">
+      <div class="pipeline-header">
+        <h2 class="section-heading">An end-to-end engineering stack built to take ideas from research to production.</h2>
+        <div class="metric-callout">
+          <div class="metric-big">193,267+</div>
+          <div class="metric-label">Verified Lines of Code Across Repositories</div>
+        </div>
+      </div>
+
+      <div class="timeline-bar">
+        <div class="timeline-node"><span class="diamond"></span>Ingest</div>
+        <div class="timeline-node"><span class="diamond"></span>Model</div>
+        <div class="timeline-node"><span class="diamond"></span>Architect</div>
+        <div class="timeline-node"><span class="diamond"></span>Build</div>
+        <div class="timeline-node"><span class="diamond"></span>Verify</div>
+        <div class="timeline-node"><span class="diamond"></span>Ship</div>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="pipe-card">
+          <div>
+            <div class="pipe-icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 class="pipe-title">AI, ML &amp; NLP</h3>
+            <p class="pipe-desc">Python, FastAPI, Sentence-Transformers, PyMuPDF, OCR extraction, and scikit-learn pipelines.</p>
+          </div>
+          <div class="pipe-num">01</div>
+        </div>
+
+        <div class="pipe-card">
+          <div>
+            <div class="pipe-icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3 class="pipe-title">Full-Stack Web</h3>
+            <p class="pipe-desc">Next.js 16, React 19, TypeScript, Tailwind CSS, Framer Motion, and RESTful APIs.</p>
+          </div>
+          <div class="pipe-num">02</div>
+        </div>
+
+        <div class="pipe-card">
+          <div>
+            <div class="pipe-icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
+            </div>
+            <h3 class="pipe-title">Android Native</h3>
+            <p class="pipe-desc">Kotlin, Jetpack Compose, Material 3, Room Database, ML Kit Scanner, and offline-first UX.</p>
+          </div>
+          <div class="pipe-num">03</div>
+        </div>
+
+        <div class="pipe-card">
+          <div>
+            <div class="pipe-icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 class="pipe-title">DSA &amp; Systems</h3>
+            <p class="pipe-desc">C++, Java (OOP), algorithmic optimization, trees, graphs, and clean design patterns.</p>
+          </div>
+          <div class="pipe-num">04</div>
+        </div>
+
+        <div class="pipe-card">
+          <div>
+            <div class="pipe-icon-box">
+              <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3 class="pipe-title">Data &amp; DevOps</h3>
+            <p class="pipe-desc">PostgreSQL, SQLite, SQLAlchemy &amp; Alembic migrations, Git, Vercel, and Linux workflows.</p>
+          </div>
+          <div class="pipe-num">05</div>
+        </div>
+      </div>
+
+      <!-- Full-Width Hardware-Style Spec Cards -->
+      <div id="projects" class="spec-stack">
+        <div id="spec-markmint" class="spec-card">
+          <div>
+            <h3 class="spec-name">MarkMint</h3>
+            <p class="spec-summary">
+              Deterministic exam-intelligence and academic forecast platform built for university students with automated syllabus parsing and ExamDNA analytics.
+            </p>
+            <div style="display: flex; gap: 10px;">
+              <a href="https://markmint.vercel.app" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark">Live Demo</a>
+              <a href="https://github.com/adityakajala1/markmint" target="_blank" rel="noopener noreferrer" class="btn-pill btn-frost">GitHub</a>
+            </div>
+          </div>
+
+          <div class="spec-wireframe">
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted);">
+              <span>ExamDNA Forecast</span>
+              <span style="color: var(--emerald); font-weight: 600;">Active</span>
+            </div>
+            <div style="margin: 18px 0;">
+              <div style="height: 8px; background: #E6E8F0; border-radius: 4px; margin-bottom: 10px; overflow: hidden;">
+                <div style="width: 82%; height: 100%; background: var(--navy);"></div>
+              </div>
+              <div style="height: 8px; background: #E6E8F0; border-radius: 4px; margin-bottom: 10px; overflow: hidden;">
+                <div style="width: 68%; height: 100%; background: #567B9C;"></div>
+              </div>
+              <div style="height: 8px; background: #E6E8F0; border-radius: 4px; overflow: hidden;">
+                <div style="width: 91%; height: 100%; background: var(--emerald);"></div>
+              </div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted);">Syllabus &rarr; Extraction &rarr; Forecast</div>
+          </div>
+
+          <table class="spec-table">
+            <tr><td>Role</td><td>Founder &amp; Lead Engineer</td></tr>
+            <tr><td>Frontend</td><td>Next.js 16, Tailwind CSS</td></tr>
+            <tr><td>Backend</td><td>FastAPI, Python, PyMuPDF</td></tr>
+            <tr><td>Database</td><td>PostgreSQL, SQLAlchemy</td></tr>
+            <tr><td>Deployment</td><td>markmint.vercel.app</td></tr>
+          </table>
+        </div>
+
+        <div id="spec-slate" class="spec-card">
+          <div>
+            <h3 class="spec-name">SLATE</h3>
+            <p class="spec-summary">
+              Lightweight, 100% ad-free offline Android document workspace supporting PDFs, Word, Spreadsheets, and scanning with zero internet permissions.
+            </p>
+            <div style="display: flex; gap: 10px;">
+              <a href="https://github.com/adityakajala1/SLATE" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark">View Repository</a>
+            </div>
+          </div>
+
+          <div class="spec-wireframe">
+            <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted);">
+              <span>Offline Workspace</span>
+              <span style="color: var(--navy); font-weight: 600;">v1.1.2</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0;">
+              <div style="background: #F2F3F8; padding: 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 500;">PDF &amp; Reader</div>
+              <div style="background: #F2F3F8; padding: 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 500;">ML Kit Scan</div>
+              <div style="background: #F2F3F8; padding: 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 500;">Rich Editor</div>
+              <div style="background: #F2F3F8; padding: 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 500;">Converter</div>
+            </div>
+            <div style="font-size: 0.75rem; color: var(--muted);">Zero Internet Permission Required</div>
+          </div>
+
+          <table class="spec-table">
+            <tr><td>Platform</td><td>Android (Native)</td></tr>
+            <tr><td>Language &amp; UI</td><td>Kotlin, Jetpack Compose, M3</td></tr>
+            <tr><td>Local DB</td><td>Room Database</td></tr>
+            <tr><td>PDF &amp; Vision</td><td>PDFBox-Android, ML Kit</td></tr>
+            <tr><td>Privacy</td><td>100% Offline, Ad-Free</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Obsidian Section (#111111) -->
+  <section id="about" class="section-dark">
+    <div class="container">
+      <h2 class="dark-heading">The End-to-End Mindset Built To Ship Real Software.</h2>
+      <div class="matrix-grid">
+        <div class="matrix-col">
+          <div class="matrix-label">Academic &amp; Builder Profile</div>
+          <div class="flow-block">
+            <div style="font-size: 1.25rem; font-weight: 500; margin-bottom: 6px;">B.Tech CSE (AI &amp; ML)</div>
+            <div style="font-size: 0.88rem; color: var(--muted-light);">SRMIST, India • 2025 – 2029</div>
+          </div>
+          <div class="green-connector"></div>
+          <div class="flow-block">
+            <div style="font-size: 1.25rem; font-weight: 500; margin-bottom: 6px;">Hands-On Engineering</div>
+            <div style="font-size: 0.88rem; color: var(--muted-light);">
+              Learning through shipping real products—from deterministic NLP pipelines and full-stack web apps to offline-first native mobile tools.
+            </div>
+          </div>
+        </div>
+
+        <div class="matrix-col">
+          <div class="matrix-label">Key Metrics &amp; Availability</div>
+          <div class="options-pair">
+            <div class="flow-block">
+              <div style="font-size: 0.76rem; color: var(--muted-light); margin-bottom: 6px;">Option I</div>
+              <div style="font-size: 1.8rem; font-weight: 400; color: #fff; font-variant-numeric: tabular-nums;">193,267+</div>
+              <div style="font-size: 0.82rem; color: var(--muted-light);">Lines of Code</div>
+            </div>
+            <div class="flow-block">
+              <div style="font-size: 0.76rem; color: var(--muted-light); margin-bottom: 6px;">Option II</div>
+              <div style="font-size: 1.8rem; font-weight: 400; color: #fff;">3+</div>
+              <div style="font-size: 0.82rem; color: var(--muted-light);">Shipped Repositories</div>
+            </div>
+          </div>
+          <div class="flow-block" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <div style="font-size: 1rem; font-weight: 500; margin-bottom: 4px;">Open for AI/ML Internships</div>
+              <div style="font-size: 0.82rem; color: var(--muted-light);">Python • Kotlin • TypeScript • FastAPI</div>
+            </div>
+            <span style="padding: 6px 12px; border-radius: 9999px; background: rgba(56, 178, 73, 0.14); color: #4ADE80; font-size: 0.78rem; font-weight: 500;">Active</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing Banner -->
+  <section id="contact" class="closing-banner">
+    <div class="container">
+      <h2 class="closing-title">Production-minded. Curious by default. Always shipping.</h2>
+      <p class="closing-sub">Reach out for AI/ML internships, product collaborations, or open-source engineering.</p>
+      <div class="hero-actions">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=adityakajala06@gmail.com" target="_blank" rel="noopener noreferrer" class="btn-pill btn-frost">Email Me</a>
+        <a href="https://github.com/adityakajala1" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark" style="border: 1px solid rgba(255,255,255,0.2);">GitHub</a>
+        <a href="https://www.linkedin.com/in/adityakajala" target="_blank" rel="noopener noreferrer" class="btn-pill btn-dark" style="border: 1px solid rgba(255,255,255,0.2);">LinkedIn</a>
+      </div>
+      <div style="margin-top: 56px; font-size: 0.78rem; color: var(--muted-light);">
+        &copy; 2026 Aditya Kajala. Option 1 Demo (AI-Tech Minimalist).
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
