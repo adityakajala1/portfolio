@@ -9,24 +9,19 @@
 <meta content="Aditya Kajala - B.Tech CSE (AI &amp; ML) Student passionate about Machine Learning, Web Development, and Data Structures. View my projects and get in touch." name="description"/>
 <meta content="Aditya Kajala, AI, Machine Learning, Web Development, DSA, Portfolio, B.Tech CSE" name="keywords"/>
 <meta content="Aditya Kajala" name="author"/>
-<!-- Open Graph Meta Tags -->
-<meta content="Aditya Kajala - AI &amp; ML Student" property="og:title"/>
-<meta content="B.Tech CSE (AI &amp; ML) Student passionate about Machine Learning and Web Development" property="og:description"/>
+<!-- Open Graph / Social Media Meta Tags -->
+<meta content="Aditya Kajala | Founder of MarkMint" property="og:title"/>
+<meta content="Aditya Kajala, Founder of MarkMint. B.Tech CSE (AI &amp; ML) student building intelligent software, ExamDNA analytics, and offline-first tools." property="og:description"/>
 <meta content="website" property="og:type"/>
-<meta content="https://adityakajala.github.io" property="og:url"/>
+<meta content="https://adityakajala1.github.io/portfolio/" property="og:url"/>
+<meta content="https://adityakajala1.github.io/portfolio/assets/images/og-image.png?v=2" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
 <!-- Twitter Card Meta Tags -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Aditya Kajala | Founder of MarkMint" name="twitter:title"/>
 <meta content="Aditya Kajala, Founder of MarkMint. Building the future with AI &amp; Machine Learning." name="twitter:description"/>
-
-  <!-- Social Media Preview Images -->
-  <meta property="og:title" content="Aditya Kajala | Founder of MarkMint">
-  <meta property="og:description" content="Aditya Kajala, Founder of MarkMint. Building the future with AI & Machine Learning.">
-  <meta property="og:image" content="https://adityakajala1.github.io/portfolio/assets/images/og-image.png?v=2">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://adityakajala1.github.io/portfolio/assets/images/og-image.png?v=2">
+<meta content="https://adityakajala1.github.io/portfolio/assets/images/og-image.png?v=2" name="twitter:image"/>
 
   <title>Aditya Kajala | Founder of MarkMint</title>
 <!-- Favicon -->
@@ -179,6 +174,18 @@
 <!-- Skip to main content (Accessibility) -->
 <a class="skip-to-main" href="#home" style="position: absolute; left: -9999px; z-index: 999;">Skip to main content</a>
 <!-- Navigation -->
+<nav class="floating-nav" aria-label="Primary Navigation">
+  <a href="#home" class="floating-nav-brand" aria-label="Aditya Kajala Home">
+    <span class="floating-nav-badge">AK</span>
+  </a>
+  <ul class="nav-links floating-nav-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 
 <!-- Main Content -->
 <main style="background: transparent !important; border: none !important; box-shadow: none !important;"><section class="hero" id="home" style="position: relative; overflow: visible !important; background: transparent !important; border: none !important; box-shadow: none !important;">
@@ -217,8 +224,7 @@
 </section><section id="about" style="padding-top: 4rem; padding-bottom: 4rem; background: transparent !important; border: none !important; box-shadow: none !important;"><div class="container section-header reveal text-center"><h2 class="section-title">About Me</h2></div><div class="container">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: start;">
 <div class="reveal-left">
-<h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem;  letter-spacing: -0.02em;">My Journey</h2>
-<h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem;  letter-spacing: -0.02em;">About Me</h2>
+<h3 style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.25rem; letter-spacing: -0.02em;">My Journey</h3>
 <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1rem;">
               I'm <strong>Aditya Kajala</strong>, Founder of <strong>MarkMint</strong> and a second-year B.Tech student in <strong>Computer Science Engineering (AI &amp; ML)</strong> with a growing passion for building intelligent and practical software. What started as curiosity about technology has turned into a commitment to learning how AI, machine learning, and software development can solve real-world problems.
             </p>
@@ -242,7 +248,7 @@
 <div style="opacity: 0.9; font-size: 0.92rem;">Production Repositories</div>
 </div>
 <div>
-<div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.25rem;">193,249+</div>
+<div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 0.25rem;">186,081+</div>
   <div style="opacity: 0.9; font-size: 0.95rem;">Lines of Code</div>
 </div>
 <div style="padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.2); font-size: 0.85rem; opacity: 0.92; line-height: 1.5;">
@@ -252,7 +258,7 @@
 </div>
 </div>
 </div>
-</div><div class="container">
+</div><div class="container" id="skills">
 <div class="section-header reveal">
 <span class="section-tag">Technical Skills</span>
 <h2 class="section-title">What I Work With</h2>
@@ -486,9 +492,9 @@
         <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" style="margin-right: 8px;"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
         GitHub
       </a>
-      <a class="btn btn-secondary" href="https://github.com/adityakajala1/SLATE" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-secondary" href="https://github.com/adityakajala1/SLATE/releases" target="_blank" rel="noopener noreferrer">
         <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" style="margin-right: 6px;" viewbox="0 0 24 24" width="18"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
-        View App
+        Releases v1.1.2
       </a>
     </div>
   </div>
@@ -540,12 +546,12 @@
 <!-- Redirect to thank you page after submission -->
 <div class="form-group">
 <label class="form-label" for="name">Your Name *</label>
-<input class="form-input" id="name" name="name" placeholder="sintii" required="" type="text"/>
+<input class="form-input" id="name" name="name" placeholder="Your name" required="" type="text"/>
 <p class="form-error">Please enter your name</p>
 </div>
 <div class="form-group">
 <label class="form-label" for="email">Your Email *</label>
-<input class="form-input" id="email" name="email" placeholder="sinti@example.com" required="" type="email"/>
+<input class="form-input" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
 <p class="form-error">Please enter a valid email address</p>
 </div>
 <div class="form-group">
