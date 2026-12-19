@@ -916,6 +916,30 @@ footer {
   color: #38bdf8;
 }
 
+/* Project Card Alignment */
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.project-links .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  padding: 0.75rem 1.15rem;
+}
+
 .quick-facts-card {
     background: linear-gradient(135deg, var(--accent-blue) 0%, #0077ed 100%);
     color: white;
