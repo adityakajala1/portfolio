@@ -1,21 +1,30 @@
-﻿<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#0284C7"/>
-    </linearGradient>
-    <linearGradient id="cyanGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#60A5FA"/>
-    </linearGradient>
-  </defs>
-  <!-- Sleek Dark Rounded Background -->
-  <rect width="64" height="64" rx="16" fill="#0A0A0A" />
-  <rect width="64" height="64" rx="16" fill="rgba(255, 255, 255, 0.05)" />
-  
-  <!-- Geometric 'A' / Upward Tech Chevron -->
-  <path d="M32 14 L12 50 L22 50 L32 31 L42 50 L52 50 L32 14 Z" fill="url(#blueGrad)"/>
-  
-  <!-- Glowing AI Node inside the A -->
-  <circle cx="32" cy="42" r="5" fill="url(#cyanGrad)"/>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .ghost { fill: #0f172a; }
+    @media (prefers-color-scheme: dark) {
+      .ghost { fill: #f8fafc; }
+    }
+  </style>
+  <path
+    class="ghost"
+    fill-rule="evenodd"
+    d="M6 30
+       A26 27 0 0 1 58 30
+       L58 61
+       L49.33 54.5
+       L40.67 61
+       L32 54.5
+       L23.33 61
+       L14.67 54.5
+       L6 61
+       Z
+       M15 27.5
+       L29 31.2
+       A7.4 7.4 0 0 1 15 27.5
+       Z
+       M35 31.2
+       L49 27.5
+       A7.4 7.4 0 0 1 35 31.2
+       Z"
+  />
 </svg>
